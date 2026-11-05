@@ -20,13 +20,13 @@ const pixelify = Pixelify_Sans({
 
 const siteTitle = "Rizky Rhamadani | Fullstack Developer";
 const siteDescription =
-  "Fullstack Developer di Jakarta. Membangun aplikasi web untuk operasional bisnis dengan Next.js, TypeScript, dan PostgreSQL.";
+  "Fullstack Developer di Sleman, Yogyakarta. Membangun aplikasi web untuk operasional bisnis dengan Next.js, TypeScript, dan PostgreSQL.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rizkyrhamadani.com"),
   title: siteTitle,
   description: siteDescription,
-  keywords: ["fullstack developer", "web developer", "Next.js", "TypeScript", "PostgreSQL", "Jakarta", "Rizky Rhamadani"],
+  keywords: ["fullstack developer", "web developer", "Next.js", "TypeScript", "PostgreSQL", "Sleman", "Yogyakarta", "Rizky Rhamadani"],
   authors: [{ name: "Rizky Rhamadani" }],
   openGraph: {
     title: siteTitle,

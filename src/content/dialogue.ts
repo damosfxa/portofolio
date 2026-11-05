@@ -26,7 +26,7 @@ export const LIVING_TALKS: Talk[] = [
   ],
   [
     ["a", L("Macet banget tadi di jalan.", "Traffic was brutal today.")],
-    ["b", L("Jakarta, bro. Untung kerjaan bisa remote.", "That's Jakarta. Good thing work can be remote.")],
+    ["b", L("Jogja sekarang juga macet, bro. Untung kerjaan bisa remote.", "Jogja gets jammed too now. Good thing work can be remote.")],
     ["a", L("Rizky juga remote kan?", "Rizky works remote too, right?")],
     ["b", L("Bisa remote, bisa ke kantor juga katanya. Fleksibel.", "Remote or on-site, he said. Flexible.")],
   ],

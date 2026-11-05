@@ -42,7 +42,7 @@ const translations = {
     "intro.hint": "atau klik di mana saja",
     // Hero (tentang saya)
     "hero.greeting": "Halo, saya",
-    "hero.role": "Fullstack Developer · Jakarta",
+    "hero.role": "Fullstack Developer · Sleman, Yogyakarta",
     "hero.intro": "Saya membangun aplikasi web dari ujung ke ujung: database, API, sampai tampilan yang dipakai orang setiap hari. Saya senang mengubah pekerjaan manual yang ribet jadi sistem yang rapi dan mudah dipakai.",
     "hero.s1": "Website & aplikasi web",
     "hero.s2": "Dashboard admin",
@@ -129,7 +129,7 @@ const translations = {
     "intro.hint": "or click anywhere",
     // Hero (about me)
     "hero.greeting": "Hi, I'm",
-    "hero.role": "Fullstack Developer · Jakarta",
+    "hero.role": "Fullstack Developer · Sleman, Yogyakarta",
     "hero.intro": "I build web applications end to end: the database, the API, and the screens people use every day. I enjoy turning messy manual work into tidy systems that are easy to use.",
     "hero.s1": "Websites & web apps",
     "hero.s2": "Admin dashboards",

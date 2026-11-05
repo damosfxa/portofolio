@@ -135,7 +135,7 @@ export function roomContent(room: RoomId, data: RoomData, seed = Math.floor(Math
         pair: [
           [
             ["a", L("Macet banget tadi di jalan.", "Traffic was brutal today.")],
-            ["b", L("Jakarta, bro. Untung bisa kerja dari sini.", "That's Jakarta. Good thing we can work from here.")],
+            ["b", L("Jogja sekarang juga macet, bro. Untung bisa kerja dari sini.", "Jogja gets jammed too now. Good thing we can work from here.")],
           ],
           [
             ["a", L("Laper nih. Masak apa ya?", "I'm hungry. What should we cook?")],
