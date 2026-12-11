@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Bot, Copy, ExternalLink, Loader2, MapPin, MessageCircle, Search, Star, Trash2 } from "lucide-react";
 import { supabase } from "@/lib/supabase";
-import { loadSetting, saveSetting } from "@/lib/admin-data";
+import { saveSetting } from "@/lib/admin-data";
 import type { Lead, LeadStatus } from "@/lib/types";
 import { waNumber } from "@/lib/wa";
 import { localDate } from "@/lib/local-date";

@@ -42,7 +42,7 @@ export default function AdminCertificates() {
     const fileExt = file.name.split('.').pop();
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
     
-    const { data, error } = await supabase.storage.from("images").upload(fileName, file);
+    const { error } = await supabase.storage.from("images").upload(fileName, file);
     
     if (error) {
       alert("Gagal upload gambar: " + error.message);

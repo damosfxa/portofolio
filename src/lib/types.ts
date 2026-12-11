@@ -113,3 +113,26 @@ export type Lead = {
   notes: string | null;
   created_at: string;
 };
+
+/** Karya bersama klien (tabel client_works, diisi lewat Admin → Klien). */
+export type ClientWork = {
+  id: number;
+  /** "code" tampil di halaman Programming, "edit" di halaman Editor. */
+  craft: "code" | "edit";
+  client: string;
+  /** Misalnya "Pemilik toko" atau "Tim marketing". */
+  client_role: string | null;
+  client_logo: string | null;
+  title: string;
+  /** Apa yang dikerjakan. */
+  summary: string | null;
+  /** Hasil untuk klien, misalnya "Stok cocok 100% tiap akhir bulan". */
+  result: string | null;
+  /** Gambar, file video, atau link YouTube/TikTok/Drive. */
+  media: string | null;
+  link: string | null;
+  /** Kata-kata klien. */
+  quote: string | null;
+  year: string | null;
+  sort: number | null;
+};

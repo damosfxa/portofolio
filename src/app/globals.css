@@ -3,8 +3,9 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme {
-  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-funnel-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-funnel-display), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jbmono), ui-monospace, monospace;
 
   /* Token admin (dipakai halaman /admin, jangan diubah sembarangan). */
   --color-background: var(--bg);
@@ -17,6 +18,7 @@
   --color-border-hover: var(--border-hover);
   --color-surface: var(--bg-surface);
   --color-surface-hover: var(--bg-hover);
+  --color-surface-subtle: var(--bg-subtle);
   --color-text-dim: var(--text-dim);
   --color-text-subtle: var(--text-subtle);
 
@@ -39,60 +41,60 @@
 }
 
 :root {
-  /* Admin */
-  --bg: #FAFAFA;
+  /* Admin: palet sama dengan halaman publik (paper, panel, ink, line). */
+  --bg: #F2F3F5;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #F4F4F5;
-  --bg-hover: #EFEFEF;
-  --text: #09090B;
-  --text-muted: #63636B;
-  --text-subtle: #9A9AA3;
-  --text-dim: #52525B;
-  --border: rgba(0, 0, 0, 0.08);
-  --border-hover: rgba(0, 0, 0, 0.16);
-  --accent-blue: #2563EB;
+  --bg-subtle: #E9EBEE;
+  --bg-hover: #E6E8EC;
+  --text: #111215;
+  --text-muted: #5C606B;
+  --text-subtle: #8E9099;
+  --text-dim: #4A4E57;
+  --border: rgba(17, 18, 21, 0.1);
+  --border-hover: rgba(17, 18, 21, 0.22);
+  --accent-blue: #2F4FE0;
   --radius: 8px;
 
   /* Halaman publik: terang */
-  --s-paper: #EDEFF3;
+  --s-paper: #F2F3F5;
   --s-panel: #FFFFFF;
-  --s-ink: #161B26;
-  --s-ink-soft: #566074;
-  --s-line: #CBD1DB;
-  --s-code: #2B4BD8;
-  --s-edit: #D7264F;
+  --s-ink: #111215;
+  --s-ink-soft: #5C606B;
+  --s-line: #D4D7DD;
+  --s-code: #2F4FE0;
+  --s-edit: #E0244B;
   --s-accent: var(--s-ink);
 }
 
 .dark {
   /* Admin */
-  --bg: #09090B;
-  --bg-surface: #111113;
-  --bg-subtle: #18181B;
-  --bg-hover: #1C1C1F;
-  --text: #FAFAFA;
-  --text-muted: #8B8B94;
-  --text-subtle: #5C5C66;
-  --text-dim: #71717A;
-  --border: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.16);
-  --accent-blue: #4F8EF7;
+  --bg: #0D0E10;
+  --bg-surface: #16181C;
+  --bg-subtle: #1B1D22;
+  --bg-hover: #1F2228;
+  --text: #EEECE7;
+  --text-muted: #8E9099;
+  --text-subtle: #5F626B;
+  --text-dim: #A3A5AD;
+  --border: rgba(238, 236, 231, 0.08);
+  --border-hover: rgba(238, 236, 231, 0.18);
+  --accent-blue: #5872F0;
 
   /* Halaman publik: gelap */
-  --s-paper: #10131A;
-  --s-panel: #181C25;
-  --s-ink: #E9ECF2;
-  --s-ink-soft: #9AA3B5;
-  --s-line: #2C3240;
-  --s-code: #7D93FF;
-  --s-edit: #FF5C7E;
+  --s-paper: #0D0E10;
+  --s-panel: #16181C;
+  --s-ink: #EEECE7;
+  --s-ink-soft: #8E9099;
+  --s-line: #26282E;
+  --s-code: #7B93FF;
+  --s-edit: #FF5274;
 }
 
 /* --color-accent ikut diset di sini: nilai token @theme sudah dihitung di :root,
    jadi mengganti --s-accent saja tidak mengubah kelas bg-accent / text-accent. */
 [data-craft="code"] { --s-accent: var(--s-code); --color-accent: var(--s-code); }
 [data-craft="edit"] { --s-accent: var(--s-edit); --color-accent: var(--s-edit); }
-.dark [data-craft] { --color-on-accent: #10131A; }
+.dark [data-craft] { --color-on-accent: #0D0E10; }
 
 @layer base {
   * {
@@ -121,3 +123,113 @@
 @media print {
   html { scroll-behavior: auto; }
 }
+
+/* Blok gelap (bagian kontak): token warna ditimpa langsung supaya kelas Tailwind ikut berubah. */
+.invert-scope {
+  --color-paper: #161B26;
+  --color-panel: #1F2533;
+  --color-ink: #F2F4F8;
+  --color-ink-soft: #A9B1C2;
+  --color-line: #323A4B;
+  --color-on-accent: #10131A;
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.dark .invert-scope {
+  --color-paper: #0A0C11;
+  --color-panel: #141821;
+  --color-line: #262C38;
+}
+[data-craft="code"] .invert-scope { --color-accent: #8EA2FF; }
+[data-craft="edit"] .invert-scope { --color-accent: #FF6B8B; }
+
+/* Grid titik halus di latar hero, memudar ke bawah. */
+.dot-grid {
+  background-image: radial-gradient(var(--s-line) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black 40%, transparent);
+}
+
+/* Pita teks berjalan: animasi CSS murni (ringan, jalan di GPU). Isi digandakan, geser -50% = putaran mulus. */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none; }
+}
+
+/* Melayang pelan untuk elemen hero beranda. */
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+.float-slow { animation: float 6s ease-in-out infinite; }
+.float-fast { animation: float 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .float-slow, .float-fast { animation: none; }
+}
+
+/* ---- Kartu "Cara saya mengedit" ----
+   Animasi hanya jalan saat kartu terlihat (data-playing), dan lebih cepat saat disorot. */
+.anim { animation-play-state: paused; }
+[data-playing] .anim { animation-play-state: running; }
+
+@keyframes scan { from { left: 4%; } to { left: 96%; } }
+.scan { animation: scan 4.5s linear infinite; }
+.group:hover .scan { animation-duration: 2.2s; }
+
+@keyframes hook-pulse { 50% { transform: scaleY(1.12); filter: brightness(1.15); } }
+.hook-clip { animation: hook-pulse 1.6s ease-in-out infinite; transform-origin: bottom; }
+
+@keyframes wave { 50% { transform: scaleY(0.4); } }
+.wave-bar { animation: wave 1.6s ease-in-out infinite; }
+.group:hover .wave-bar { animation-duration: 0.8s; }
+
+@keyframes karaoke {
+  0%, 30% { background: var(--color-accent); color: var(--color-on-accent); transform: scale(1.12); }
+  36%, 100% { background: transparent; color: #fff; transform: scale(1); }
+}
+.karaoke { display: inline-block; animation: karaoke 2.4s ease-in-out infinite; }
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+.bob { animation: bob 3s ease-in-out infinite; }
+
+/* Cahaya sorot yang mengikuti mouse (posisi dari --mx/--my). */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--color-accent) 16%, transparent), transparent 70%);
+}
+.spotlight:hover::before { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .anim { animation: none !important; }
+}
+
+/* Gelombang audio di timeline aplikasi edit (hero Editor). */
+@keyframes wave-live { 50% { transform: scaleY(0.45); } }
+.wave-bar-live { animation: wave-live 1.1s ease-in-out infinite; }
+
+/* Editor kode mini (hero Programming): kursor ketik berkedip, hasil pratinjau masuk pelan. */
+@keyframes caret { 50% { opacity: 0; } }
+.caret { animation: caret 1s steps(1) infinite; }
+@keyframes preview-in { from { opacity: 0; transform: translateY(6px); } }
+.preview-in, .preview-in > span { animation: preview-in 0.5s ease-out both; }
+
+/* Admin: judul memakai huruf display yang sama dengan situs. */
+.admin-scope h1,
+.admin-scope h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.03em;
+}
+.admin-scope h1 { font-weight: 600; }

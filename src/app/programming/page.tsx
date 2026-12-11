@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ProgrammingView } from "@/components/programming-view";
-import { loadPortfolio } from "@/lib/content";
+import { loadClientWorks, loadPortfolio } from "@/lib/content";
 
 // Perubahan dari admin muncul paling lambat 60 detik kemudian.
 export const revalidate = 60;
@@ -13,6 +13,6 @@ export const metadata: Metadata = {
 };
 
 export default async function ProgrammingPage() {
-  const data = await loadPortfolio();
-  return <ProgrammingView {...data} />;
+  const [data, clientWorks] = await Promise.all([loadPortfolio(), loadClientWorks("code")]);
+  return <ProgrammingView {...data} clientWorks={clientWorks} />;
 }

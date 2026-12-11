@@ -10,7 +10,7 @@ import { site } from "@/content/site";
 export type Craft = "code" | "edit";
 
 const iconBtn =
-  "inline-flex h-9 min-w-9 items-center justify-center rounded-full border border-line px-2.5 text-sm font-semibold text-ink transition-colors hover:border-ink";
+  "inline-flex h-8 min-w-8 items-center justify-center rounded-full border border-line px-2 text-xs sm:h-9 sm:min-w-9 sm:px-2.5 sm:text-sm font-semibold text-ink transition-colors hover:border-ink";
 
 /** Tombol bahasa dan tema, dipakai di semua halaman publik. */
 export function Toggles() {
@@ -23,7 +23,7 @@ export function Toggles() {
   const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex items-center gap-1.5 sm:gap-2">
       <button onClick={() => setLocale(locale === "id" ? "en" : "id")} className={iconBtn} aria-label={t("nav.language")}>
         {locale === "id" ? "EN" : "ID"}
       </button>
@@ -38,18 +38,18 @@ export function Toggles() {
 export function SiteHeader({ craft }: { craft: Craft }) {
   const { t } = useLanguage();
   const tab = (to: Craft) =>
-    `rounded-full px-3.5 py-1.5 text-sm font-semibold transition-colors sm:px-4 ${
+    `whitespace-nowrap rounded-full px-3 py-1.5 text-[13px] font-semibold transition-colors sm:px-4 sm:text-sm ${
       craft === to ? "bg-accent text-on-accent" : "text-ink-soft hover:text-ink"
     }`;
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
         <Link href="/" className="font-display text-lg font-bold tracking-tight text-ink" aria-label={t("nav.home")}>
           <span className="sm:hidden">{site.initials}</span>
           <span className="hidden sm:inline">{site.name}</span>
         </Link>
-        <nav className="flex items-center rounded-full border border-line bg-panel p-1" aria-label="Portfolio">
+        <nav className="flex shrink-0 items-center rounded-full border border-line bg-panel p-1" aria-label="Portfolio">
           <Link href="/programming" className={tab("code")} aria-current={craft === "code" ? "page" : undefined}>
             {t("nav.code")}
           </Link>
@@ -57,12 +57,6 @@ export function SiteHeader({ craft }: { craft: Craft }) {
             {t("nav.edit")}
           </Link>
         </nav>
-        <div className="hidden sm:block">
-          <Toggles />
-        </div>
-      </div>
-      {/* Di HP, tombol bahasa dan tema pindah ke baris kedua supaya sakelar tetap lega. */}
-      <div className="flex justify-end px-4 pb-2 sm:hidden">
         <Toggles />
       </div>
     </header>

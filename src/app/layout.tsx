@@ -1,21 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
+import { Funnel_Display, Funnel_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
 
-// Bricolage Grotesque untuk judul (berkarakter), Instrument Sans untuk teks (nyaman dibaca).
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: "variable",
-});
-
-const instrument = Instrument_Sans({
-  variable: "--font-instrument",
-  subsets: ["latin"],
-  weight: "variable",
-});
+// Funnel Display untuk judul, Funnel Sans untuk teks, JetBrains Mono untuk label kecil (nomor, jam, timecode).
+const display = Funnel_Display({ variable: "--font-funnel-display", subsets: ["latin"], weight: "variable" });
+const sans = Funnel_Sans({ variable: "--font-funnel-sans", subsets: ["latin"], weight: "variable" });
+const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"], weight: ["400", "500"] });
 
 const siteTitle = "Rizky Rhamadani | Programmer & Video Editor";
 const siteDescription =
@@ -41,7 +33,7 @@ export const metadata: Metadata = {
     description: siteDescription,
     url: "https://rizkyrhamadani.com",
     siteName: "Rizky Rhamadani",
-    images: [{ url: "/assets/images/og-cover.png", width: 1200, height: 630, alt: siteTitle }],
+    images: [{ url: "/assets/images/og-cover-v2.png", width: 1200, height: 630, alt: siteTitle }],
     type: "website",
     locale: "id_ID",
   },
@@ -49,23 +41,23 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    images: ["/assets/images/og-cover.png"],
+    images: ["/assets/images/og-cover-v2.png"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#EDEFF3" },
-    { media: "(prefers-color-scheme: dark)", color: "#10131A" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F3F5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0D0E10" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // Kelas variabel font dipasang di <html> karena --font-sans di globals.css dihitung di :root.
-    <html lang="id" className={`${bricolage.variable} ${instrument.variable}`} suppressHydrationWarning>
+    <html lang="id" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased min-h-screen bg-background text-foreground">
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>

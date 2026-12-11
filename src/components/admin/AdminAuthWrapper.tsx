@@ -21,7 +21,11 @@ export function AdminAuthWrapper({ children }: { children: React.ReactNode }) {
   }, [redirectTo, router]);
 
   if (isAuth === null || redirectTo) {
-    return <div className="min-h-screen bg-background flex items-center justify-center">Loading...</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-background" role="status" aria-label="Memuat admin">
+        <span className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+      </div>
+    );
   }
 
   return <>{children}</>;

@@ -1,94 +1,183 @@
 "use client";
 
 import Link from "next/link";
+import { useState } from "react";
+import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { Toggles } from "@/components/site/header";
 import { site } from "@/content/site";
+import { BrowserStack, PhoneStack } from "@/components/site/visuals";
+import { LocalTime } from "@/components/site/local-time";
+import { SiteFooter } from "@/components/site/footer";
+import { WhatsAppButton } from "@/components/site/wa-button";
+import { Marquee, Reveal, RevealWords, Tilt } from "@/components/site/motion";
+import { HeroStage } from "@/components/site/alive";
 
-/** Gambar kecil sisi Programming: baris kode abstrak dengan indentasi. */
-function CodeMark() {
-  const rows: [number, number][] = [
-    [0, 46], [12, 70], [24, 38], [24, 58], [12, 30], [0, 22],
-  ];
-  return (
-    <svg viewBox="0 0 120 72" className="h-16 w-28 text-code" aria-hidden>
-      {rows.map(([x, w], i) => (
-        <rect key={i} x={x} y={i * 12} width={w} height={6} rx={3} fill="currentColor" opacity={i === 2 ? 1 : 0.35} />
-      ))}
-    </svg>
-  );
-}
+type Craft = "code" | "edit";
 
-/** Gambar kecil sisi Editor: penggaris timeline, dua klip, dan playhead. */
-function EditMark() {
-  return (
-    <svg viewBox="0 0 120 72" className="h-16 w-28 text-edit" aria-hidden>
-      {Array.from({ length: 13 }, (_, i) => (
-        <rect key={i} x={i * 10} y={0} width={1.5} height={i % 4 === 0 ? 10 : 5} fill="currentColor" opacity={0.45} />
-      ))}
-      <rect x={0} y={22} width={52} height={18} rx={3} fill="currentColor" opacity={0.35} />
-      <rect x={56} y={22} width={64} height={18} rx={3} fill="currentColor" opacity={0.35} />
-      <rect x={14} y={46} width={80} height={10} rx={3} fill="currentColor" opacity={0.2} />
-      <rect x={70} y={14} width={2} height={50} fill="currentColor" />
-      <path d="M66 12h10l-5 6z" fill="currentColor" />
-    </svg>
-  );
-}
-
-function Door({ craft }: { craft: "code" | "edit" }) {
+function Door({ craft, images }: { craft: Craft; images: (string | null)[] }) {
   const { t } = useLanguage();
   const isCode = craft === "code";
   return (
     <Link
       href={isCode ? "/programming" : "/editor"}
       data-craft={craft}
-      className="group relative flex flex-1 flex-col justify-between gap-10 overflow-hidden border-line p-6 transition-[flex-grow,background-color] duration-500 ease-out hover:bg-accent/[0.07] focus-visible:bg-accent/[0.07] sm:p-10 md:hover:grow-[1.35] md:focus-visible:grow-[1.35]"
+      className="group relative flex flex-1 flex-col justify-between gap-8 overflow-hidden border-line p-6 transition-[flex-grow,background-color] duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-accent/[0.07] focus-visible:bg-accent/[0.07] sm:p-10 md:hover:grow-[1.5] md:focus-visible:grow-[1.5]"
     >
-      <span className="absolute inset-x-0 top-0 h-1 bg-accent" aria-hidden />
-      {isCode ? <CodeMark /> : <EditMark />}
+      <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-[0.25] bg-accent transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-x-100" aria-hidden />
+      <Tilt className="flex flex-1 items-center justify-center py-2" max={12}>
+        {isCode ? (
+          <div className="w-full max-w-[19rem] transition-transform duration-700 group-hover:scale-[1.06]">
+            <BrowserStack images={images} size="sm" />
+          </div>
+        ) : (
+          <div className="w-full max-w-[19rem] transition-transform duration-700 group-hover:scale-[1.06]">
+            <PhoneStack />
+          </div>
+        )}
+      </Tilt>
       <div className="flex flex-col gap-4">
-        <h2 className="font-display text-5xl font-bold leading-[0.95] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+        <h2 className="font-display text-5xl font-semibold leading-[0.92] tracking-[-0.04em] text-ink transition-transform duration-700 group-hover:translate-x-2 sm:text-7xl">
           {t(isCode ? "nav.code" : "nav.edit")}
         </h2>
         <p className="max-w-sm text-lg leading-relaxed text-ink-soft">{t(isCode ? "home.code.desc" : "home.edit.desc")}</p>
-        <span className="mt-2 inline-flex self-start rounded-full bg-accent px-5 py-2.5 font-semibold text-on-accent">
+        <span className="mt-2 inline-flex items-center gap-2 self-start rounded-full bg-accent px-5 py-2.5 font-semibold text-on-accent">
           {t(isCode ? "home.code.cta" : "home.edit.cta")}
+          <span className="inline-block transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-1" aria-hidden>
+            ↗
+          </span>
         </span>
       </div>
     </Link>
   );
 }
 
-/** Beranda: nama, satu kalimat pengantar, lalu dua pintu ke halaman Programming dan Editor. */
-export function HomeView() {
+/** Beranda: kalimat pembuka besar (dengan pratinjau yang mengikuti kursor), pita layanan, dua pintu. */
+export function HomeView({ images }: { images: (string | null)[] }) {
   const { t } = useLanguage();
+  const reduce = useReducedMotion();
+  const [hover, setHover] = useState<Craft | null>(null);
+  const mx = useMotionValue(0);
+  const my = useMotionValue(0);
+  const x = useSpring(mx, { stiffness: 180, damping: 20 });
+  const y = useSpring(my, { stiffness: 180, damping: 20 });
+
+  const word = (craft: Craft, label: string) => (
+    <Link
+      key={craft}
+      href={craft === "code" ? "/programming" : "/editor"}
+      data-craft={craft}
+      onPointerEnter={(e) => {
+        if (e.pointerType !== "mouse") return;
+        // Mulai tepat di posisi kursor supaya pratinjau tidak "terbang" dari pojok layar.
+        mx.jump(e.clientX);
+        my.jump(e.clientY);
+        x.jump(e.clientX);
+        y.jump(e.clientY);
+        setHover(craft);
+      }}
+      onPointerMove={(e) => {
+        mx.set(e.clientX);
+        my.set(e.clientY);
+      }}
+      onPointerLeave={() => setHover(null)}
+      className="group/w relative text-accent"
+    >
+      {label}
+      <span
+        className="absolute inset-x-0 bottom-[0.06em] h-[0.06em] origin-right bg-accent transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/w:scale-x-0"
+        aria-hidden
+      />
+    </Link>
+  );
+
   return (
-    <div id="top" className="flex min-h-[100dvh] flex-col bg-paper text-ink">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 py-4 sm:px-6">
+    <div
+      id="top"
+      className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-paper text-ink"
+      onPointerMove={(e) => {
+        mx.set(e.clientX);
+        my.set(e.clientY);
+      }}
+    >
+      <div className="dot-grid pointer-events-none absolute inset-x-0 top-0 h-[70vh]" aria-hidden />
+      <motion.header
+        initial={reduce ? false : { opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6"
+      >
         <span className="font-display text-lg font-bold tracking-tight">{site.initials}</span>
+        <p className="hidden font-mono text-xs text-ink-soft sm:block">
+          {t("home.place")}, <LocalTime />
+        </p>
         <Toggles />
-      </header>
+      </motion.header>
 
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col px-4 pb-6 sm:px-6">
-        <div className="flex flex-col gap-5 py-10 sm:py-14 md:flex-row md:items-end md:justify-between">
-          <h1 className="font-display text-[clamp(3rem,10vw,7.5rem)] font-extrabold leading-[0.9] tracking-[-0.03em]">
-            {site.name.split(" ").map((w) => (
-              <span key={w} className="block">
-                {w}
-              </span>
-            ))}
-          </h1>
-          <div className="flex max-w-sm flex-col gap-2 md:pb-3 md:text-right">
-            <p className="text-lg leading-relaxed text-ink-soft">{t("home.intro")}</p>
-            <p className="text-sm font-semibold text-ink">{t("home.place")}</p>
+      <main className="relative flex flex-1 flex-col">
+        <section className="relative mx-auto w-full max-w-6xl px-4 pb-14 pt-12 sm:px-6 sm:pb-20 sm:pt-20">
+          <div className="absolute -right-16 top-[13rem] hidden xl:block">
+            <HeroStage images={images} />
           </div>
-        </div>
+          <h1 className="relative z-10 max-w-[16ch] font-display text-[clamp(2.6rem,7.4vw,6.4rem)] font-semibold leading-[1.02] tracking-[-0.035em]">
+            <RevealWords
+              parts={[
+                site.name,
+                t("home.s.a"),
+                word("code", t("home.s.code")),
+                t("home.s.b"),
+                word("edit", `${t("home.s.edit")}.`),
+              ]}
+              delay={0.05}
+            />
+          </h1>
+          <Reveal delay={0.9} className="mt-8">
+            <p className="max-w-md text-lg leading-relaxed text-ink-soft">{t("home.intro")}</p>
+          </Reveal>
+        </section>
 
-        <div className="flex flex-1 flex-col overflow-hidden rounded-2xl border border-line bg-panel md:flex-row [&>a+a]:border-t md:[&>a+a]:border-l md:[&>a+a]:border-t-0">
-          <Door craft="code" />
-          <Door craft="edit" />
+        <Marquee items={[t("hero.s1"), t("edit.s1"), t("hero.s2"), t("edit.s2"), t("hero.s3"), t("edit.s4")]} />
+
+        <div className="mx-auto w-full max-w-6xl flex-1 px-4 py-10 sm:px-6 sm:py-14">
+          <Reveal y={60}>
+            <div className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-panel md:min-h-[34rem] md:flex-row [&>a+a]:border-t md:[&>a+a]:border-l md:[&>a+a]:border-t-0">
+              <Door craft="code" images={images} />
+              <Door craft="edit" images={[]} />
+            </div>
+          </Reveal>
         </div>
       </main>
+
+      <SiteFooter />
+      <WhatsAppButton />
+
+      {/* Pratinjau kecil yang mengikuti kursor saat menyorot kata "aplikasi web" / "video pendek". */}
+      <AnimatePresence>
+        {hover && !reduce && (
+          <motion.div
+            key={hover}
+            data-craft={hover}
+            className="pointer-events-none fixed left-0 top-0 z-50 hidden md:block"
+            style={{ x, y }}
+            initial={{ opacity: 0, scale: 0.4, rotate: -12 }}
+            animate={{ opacity: 1, scale: 1, rotate: hover === "code" ? 4 : -6 }}
+            exit={{ opacity: 0, scale: 0.4, rotate: 12 }}
+            transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          >
+            <div className="translate-x-6 translate-y-6">
+              {hover === "code" ? (
+                <div className="w-72">
+                  <BrowserStack images={images} size="sm" />
+                </div>
+              ) : (
+                <div className="w-72">
+                  <PhoneStack />
+                </div>
+              )}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

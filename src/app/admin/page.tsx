@@ -88,7 +88,7 @@ export default function AdminProjects() {
     const fileExt = file.name.split('.').pop();
     const fileName = `${Date.now()}-${Math.random().toString(36).slice(2)}.${fileExt}`;
     
-    const { data, error } = await supabase.storage.from("images").upload(fileName, file);
+    const { error } = await supabase.storage.from("images").upload(fileName, file);
     
     if (error) {
       alert("Gagal upload gambar: " + error.message);
@@ -187,7 +187,7 @@ export default function AdminProjects() {
     <div className="p-4 sm:p-8 max-w-5xl mx-auto">
       <div className="flex justify-between items-end mb-8">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">Projects</h1>
+          <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">Proyek</h1>
           <p className="text-text-muted">Kelola semua project yang tampil di portofolio.</p>
         </div>
         {!showForm && (
@@ -195,7 +195,7 @@ export default function AdminProjects() {
             onClick={() => { setEditingId(null); setFormData({ title: "", category: "Web App", description: "", tags: "", link: "", github: "", thumbnail: "", sort: 0, gallery: [] as string[], code_private: false }); setShowForm(true); }}
             className="flex items-center gap-2 bg-foreground text-background font-bold px-5 py-2.5 rounded-xl hover:-translate-y-0.5 hover:shadow-lg transition-all text-sm"
           >
-            <Plus className="w-4 h-4" /> Tambah Project
+            <Plus className="w-4 h-4" /> Tambah Proyek
           </button>
         )}
       </div>
@@ -203,7 +203,7 @@ export default function AdminProjects() {
       {showForm && (
         <div className="bg-surface border border-border rounded-2xl p-6 mb-8 shadow-sm">
           <div className="flex justify-between items-center mb-6">
-            <h2 className="text-xl font-bold text-foreground">{editingId ? "Edit Project" : "Tambah Project Baru"}</h2>
+            <h2 className="text-xl font-bold text-foreground">{editingId ? "Edit Proyek" : "Tambah Proyek Baru"}</h2>
             <button onClick={() => setShowForm(false)} className="text-text-muted hover:text-foreground"><X className="w-5 h-5" /></button>
           </div>
           <form onSubmit={handleSubmit} className="flex flex-col gap-5">
@@ -312,7 +312,7 @@ export default function AdminProjects() {
       ) : projects.length === 0 ? (
         <div className="bg-surface border border-border rounded-2xl p-12 flex flex-col items-center justify-center text-center">
           <p className="text-text-muted mb-4">Belum ada project.</p>
-          <button onClick={() => setShowForm(true)} className="text-primary font-semibold text-sm hover:underline">+ Tambah Project Pertama</button>
+          <button onClick={() => setShowForm(true)} className="text-primary font-semibold text-sm hover:underline">+ Tambah Proyek Pertama</button>
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4">
