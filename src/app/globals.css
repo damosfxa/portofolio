@@ -88,8 +88,10 @@
   --s-edit: #FF5C7E;
 }
 
-[data-craft="code"] { --s-accent: var(--s-code); }
-[data-craft="edit"] { --s-accent: var(--s-edit); }
+/* --color-accent ikut diset di sini: nilai token @theme sudah dihitung di :root,
+   jadi mengganti --s-accent saja tidak mengubah kelas bg-accent / text-accent. */
+[data-craft="code"] { --s-accent: var(--s-code); --color-accent: var(--s-code); }
+[data-craft="edit"] { --s-accent: var(--s-edit); --color-accent: var(--s-edit); }
 .dark [data-craft] { --color-on-accent: #10131A; }
 
 @layer base {
