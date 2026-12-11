@@ -195,7 +195,7 @@ export function EditorView({ videos: dbVideos, clientWorks = [] }: { videos: Vid
           </div>
         </section>
 
-        <Marquee items={[t("edit.s1"), "TikTok", t("edit.s2"), "Instagram Reels", t("edit.s3"), "YouTube Shorts", t("edit.s4")]} />
+        <Marquee items={[t("edit.s1"), t("edit.s5"), t("edit.s2"), t("edit.s6"), t("edit.s3"), t("edit.s7"), t("edit.s4")]} />
 
         {/* Hasil edit */}
         <section className="border-b border-line bg-panel">

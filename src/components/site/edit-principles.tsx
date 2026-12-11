@@ -23,7 +23,7 @@ function VisualHook() {
         <span>0:15</span>
       </div>
       <div className="relative flex h-12 gap-1.5">
-        <span className="anim hook-clip flex w-[22%] items-center rounded-lg bg-accent px-3 text-xs font-semibold text-on-accent">Hook</span>
+        <span className="anim hook-clip flex w-[22%] items-center rounded-lg bg-accent px-3 text-xs font-semibold text-on-accent">Intro</span>
         <span className="flex-1 rounded-lg bg-accent/25" />
         <span className="w-[18%] rounded-lg bg-accent/15" />
         <span className="w-[14%] rounded-lg bg-accent/10" />
@@ -60,23 +60,36 @@ function VisualFlow() {
   );
 }
 
-/** Teks terbaca: HP dengan tombol platform di kanan; subtitle karaoke di area aman. */
-/** Teks sempat terbaca: frame hasil edit asli dengan area aman, dan area yang tertutup tombol aplikasi. */
-function VisualSafe() {
-  const shot = HERO_EDITS[1] ?? HERO_EDITS[0];
-  if (!shot) return null;
+const CHECKS: Record<"id" | "en", string[]> = {
+  id: ["Potongan dan transisi", "Suara dan musik", "Teks dan ejaan", "Resolusi dan format"],
+  en: ["Cuts and transitions", "Sound and music", "Text and spelling", "Resolution and format"],
+};
+
+/** Dicek sebelum dikirim: daftar periksa yang tercentang satu per satu saat kartu terlihat. */
+function VisualCheck() {
+  const { locale } = useLanguage();
   return (
-    <div className="flex h-full items-center justify-center">
-      <div className="relative aspect-[9/16] h-full overflow-hidden rounded-[1.1rem] border-[5px] border-[#161B26] bg-[#161B26] dark:border-[#2C3240]">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={shot.poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
-        {/* Area yang tertutup tombol suka/komentar (kanan) dan keterangan akun (bawah). */}
-        <span className="absolute bottom-0 right-0 top-[38%] w-[16%] bg-edit/0 transition-colors duration-500 group-hover:bg-edit/45" />
-        <span className="absolute bottom-0 left-0 right-[16%] h-[20%] bg-edit/0 transition-colors duration-500 group-hover:bg-edit/45" />
-        {/* Area aman tempat teks diletakkan. */}
-        <span className="absolute inset-[10%_18%_22%_6%] rounded-md border-2 border-dashed border-white/50 transition-colors duration-500 group-hover:border-white" />
-      </div>
-    </div>
+    <ul className="flex h-full flex-col justify-center gap-2.5">
+      {CHECKS[locale].map((label, i) => (
+        <li key={label} className="flex items-center gap-3 text-sm font-medium text-ink">
+          <span className="relative flex h-5 w-5 shrink-0 items-center justify-center rounded-md border-2 border-line">
+            <svg
+              viewBox="0 0 16 16"
+              className="h-3.5 w-3.5 scale-50 text-accent opacity-0 transition-[opacity,transform] duration-500 group-data-[playing]:scale-100 group-data-[playing]:opacity-100"
+              style={{ transitionDelay: `${300 + i * 350}ms` }}
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M3 8.5l3.2 3L13 4.5" />
+            </svg>
+          </span>
+          {label}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -85,7 +98,7 @@ const STYLE_LABELS: Record<"id" | "en", string[]> = {
   en: ["Serif & graphic elements", "Bold color blocks", "Numbers & footage"],
 };
 
-/** Gaya mengikuti isi: tiga frame hasil edit asli dengan gaya yang berbeda, merenggang saat disorot. */
+/** Ikut gaya channel: tiga frame hasil edit asli dengan gaya yang berbeda, merenggang saat disorot. */
 function VisualStyles() {
   const { locale } = useLanguage();
   const tilt = ["-rotate-3 group-hover:-rotate-6 group-hover:-translate-x-2", "group-hover:-translate-y-1.5", "rotate-3 group-hover:rotate-6 group-hover:translate-x-2"];
@@ -106,7 +119,7 @@ function VisualStyles() {
   );
 }
 
-const VISUALS = [VisualHook, VisualFlow, VisualSafe, VisualStyles];
+const VISUALS = [VisualHook, VisualFlow, VisualCheck, VisualStyles];
 // Lebar kartu bergantian supaya tidak seperti grid templat: lebar-sempit, lalu sempit-lebar.
 const SPANS = ["md:col-span-4", "md:col-span-2", "md:col-span-2", "md:col-span-4"];
 
@@ -147,7 +160,7 @@ export function EditPrinciples({ title, items }: { title: string; items: { title
           <h2 className="pb-4 font-display text-4xl font-semibold tracking-[-0.03em] text-ink sm:text-6xl">{title}</h2>
         </Reveal>
         <DrawLine className="mb-12" />
-        <div className="grid gap-4 md:grid-cols-6">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-6">
           {items.map((p, i) => (
             <Reveal key={p.title.id} delay={(i % 2) * 0.1} className={SPANS[i % SPANS.length]}>
               <Card item={p} index={i} />

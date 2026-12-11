@@ -38,11 +38,11 @@ export const CODE_WORKFLOW: Step[] = [
 export const EDIT_WORKFLOW: Step[] = [
   {
     title: L("Brief", "Brief"),
-    desc: L("Kirim video mentah, tujuan video, dan platform tempat diunggah.", "Send the raw footage, the goal of the video, and where it will be posted."),
+    desc: L("Kirim file video atau link Google Drive, tujuan videonya, dan contoh gaya edit yang kamu suka.", "Send the video files or a Google Drive link, the goal of the video, and examples of the editing style you like."),
   },
   {
-    title: L("Rencana potongan", "Cut plan"),
-    desc: L("Saya kirim daftar bagian yang akan diambil sebelum mulai mengedit.", "I send the list of parts I plan to use before I start editing."),
+    title: L("Rencana edit", "Edit plan"),
+    desc: L("Saya kirim gambaran alur, gaya, dan musik sebelum mulai mengedit.", "I share the outline, style, and music before I start editing."),
   },
   {
     title: L("Draf pertama", "First draft"),
@@ -54,38 +54,38 @@ export const EDIT_WORKFLOW: Step[] = [
   },
   {
     title: L("File akhir", "Final file"),
-    desc: L("Video siap unggah sesuai ukuran platform, beserta cover bila perlu.", "A ready-to-post video in the platform's size, with a cover if needed."),
+    desc: L("Video siap tayang dalam resolusi yang dibutuhkan, biasanya landscape untuk YouTube.", "A finished video in the resolution you need, usually landscape for YouTube."),
   },
 ];
 
 /** Prinsip mengedit yang ditampilkan di halaman Editor (bukan urutan, jadi tanpa nomor). */
 export const EDIT_PRINCIPLES: Step[] = [
   {
-    title: L("Detik pertama menentukan", "The first second decides"),
+    title: L("Cerita yang mengalir", "A story that flows"),
     desc: L(
-      "Pembuka langsung masuk ke kalimat yang paling menarik, supaya penonton berhenti scroll.",
-      "The opening goes straight to the most gripping line, so viewers stop scrolling.",
+      "Rekamanmu saya susun jadi alur yang runtut, dan bagian yang tidak perlu saya buang.",
+      "I arrange your recordings into a clear flow and cut out what is not needed.",
     ),
   },
   {
-    title: L("Tidak terasa lompat-lompat", "No choppy jumps"),
+    title: L("Potongan yang tidak terasa", "Cuts you don't notice"),
     desc: L(
-      "Saya ambil satu bagian bicara yang utuh, bukan potongan yang dijahit sampai kehilangan konteks.",
-      "I keep one whole stretch of talk instead of stitching fragments until the context is lost.",
+      "Transisi mulus mengikuti ritme bicara dan musik, dan suaranya rata dari awal sampai akhir.",
+      "Smooth transitions that follow the rhythm of the speech and music, with audio that stays even from start to finish.",
     ),
   },
   {
-    title: L("Teks sempat terbaca", "Text you can actually read"),
+    title: L("Dicek sebelum dikirim", "Checked before delivery"),
     desc: L(
-      "Subtitle dan judul tampil cukup lama dan tidak tertutup tombol TikTok atau Reels.",
-      "Subtitles and titles stay on screen long enough and clear of the TikTok or Reels buttons.",
+      "Saya tonton ulang dari awal sampai akhir supaya tidak ada yang terlewat.",
+      "I watch it again from start to finish so nothing slips through.",
     ),
   },
   {
-    title: L("Gaya mengikuti isi", "Style follows the content"),
+    title: L("Ikut gaya channel-mu", "Fits your channel's style"),
     desc: L(
-      "Tiap video dirancang dari isinya sendiri, bukan satu templat untuk semua.",
-      "Each video is designed from its own content, not one template for everything.",
+      "Saya mengikuti arahan dan gaya yang sudah ada di channel-mu, lalu merevisi sampai pas.",
+      "I follow your direction and your channel's existing style, then revise until it feels right.",
     ),
   },
 ];

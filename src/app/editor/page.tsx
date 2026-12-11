@@ -8,7 +8,7 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: "Rizky Rhamadani | Video Editor",
   description:
-    "Video editor di Sleman, Yogyakarta. Mengedit video untuk brand, bisnis, dan kreator: konten media sosial, video promosi, dan motion graphic.",
+    "Video editor di Sleman, Yogyakarta. Mengedit video kreator, brand, dan bisnis sampai siap tayang, terutama video landscape untuk YouTube. Bisa jadi editor tetap untuk channel-mu.",
   alternates: { canonical: "/editor" },
 };
 

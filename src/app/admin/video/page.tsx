@@ -6,7 +6,7 @@ import { Edit2, Trash2, Plus, X, Image as ImageIcon, Film } from "lucide-react";
 import { parseVideo } from "@/lib/video";
 import type { VideoWork } from "@/lib/types";
 
-const EMPTY = { title: "", description: "", category: "Klip podcast", video_url: "", thumbnail: "", aspect: "9:16", tools: "", sort: 0 };
+const EMPTY = { title: "", description: "", category: "Video promosi", video_url: "", thumbnail: "", aspect: "16:9", tools: "", sort: 0 };
 
 const SETUP_HINT =
   "\n\nTabel video belum dibuat. Jalankan file setup-tabel-video.sql (folder CODINGAN/bisnis) di Supabase → SQL Editor dulu.";
@@ -170,23 +170,24 @@ export default function AdminVideo() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold">Judul *</label>
-                <input value={formData.title} onChange={set("title")} className={input} placeholder="Contoh: Klip podcast soal dana darurat" required />
+                <input value={formData.title} onChange={set("title")} className={input} placeholder="Contoh: Video profil Toko Kue Bu Sari" required />
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold">Kategori</label>
-                <input value={formData.category} onChange={set("category")} className={input} list="video-categories" placeholder="Klip podcast" />
+                <input value={formData.category} onChange={set("category")} className={input} list="video-categories" placeholder="Video promosi" />
                 <datalist id="video-categories">
-                  <option value="Klip podcast" />
+                  <option value="Video YouTube" />
                   <option value="Video promosi" />
-                  <option value="Motion graphic" />
-                  <option value="Konten TikTok" />
+                  <option value="Iklan" />
+                  <option value="Konten media sosial" />
+                  <option value="Vlog" />
                 </datalist>
               </div>
             </div>
 
             <div className="flex flex-col gap-2">
               <label className="text-sm font-semibold">Keterangan</label>
-              <textarea value={formData.description} onChange={set("description")} className={input} rows={3} placeholder="Apa yang kamu kerjakan di video ini, misalnya hook, subtitle animasi, atau motion graphic." />
+              <textarea value={formData.description} onChange={set("description")} className={input} rows={3} placeholder="Apa yang kamu kerjakan di video ini, misalnya menyusun alur, merapikan suara, atau menambah teks dan musik." />
             </div>
 
             <div className="flex flex-col gap-2">
@@ -204,8 +205,8 @@ export default function AdminVideo() {
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold">Bentuk video</label>
                 <select value={formData.aspect} onChange={set("aspect")} className={input}>
-                  <option value="9:16">Vertikal 9:16 (TikTok, Reels, Shorts)</option>
-                  <option value="16:9">Horizontal 16:9 (YouTube)</option>
+                  <option value="16:9">Horizontal 16:9 (YouTube, iklan, presentasi)</option>
+                  <option value="9:16">Vertikal 9:16 (Reels, TikTok)</option>
                 </select>
               </div>
               <div className="flex flex-col gap-2">

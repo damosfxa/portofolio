@@ -342,8 +342,8 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
                     style={{ width: `${(clipsF[i + 1] - start) * 100}%` }}
                   >
                     <span className="absolute inset-0 bg-[repeating-linear-gradient(90deg,transparent_0_18px,rgba(255,255,255,0.18)_18px_19px)]" />
-                    {(timeline ? timeline.labels[i] : i === 0 ? "Hook" : null) && (
-                      <span className="absolute left-1.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-on-accent">{timeline ? timeline.labels[i] : "Hook"}</span>
+                    {(timeline ? timeline.labels[i] : i === 0 ? "Intro" : null) && (
+                      <span className="absolute left-1.5 top-1/2 -translate-y-1/2 text-[11px] font-semibold text-on-accent">{timeline ? timeline.labels[i] : "Intro"}</span>
                     )}
                   </span>
                 ))}

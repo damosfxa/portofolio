@@ -94,7 +94,7 @@ export function HomeView({ images }: { images: (string | null)[] }) {
   return (
     <div
       id="top"
-      className="relative flex min-h-[100dvh] flex-col overflow-hidden bg-paper text-ink"
+      className="relative flex min-h-[100dvh] flex-col overflow-x-clip bg-paper text-ink"
       onPointerMove={(e) => {
         mx.set(e.clientX);
         my.set(e.clientY);
@@ -105,13 +105,15 @@ export function HomeView({ images }: { images: (string | null)[] }) {
         initial={reduce ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.6 }}
-        className="relative mx-auto flex w-full max-w-6xl items-center justify-between gap-4 px-4 py-4 sm:px-6"
+        className="sticky top-0 z-30 grid w-full grid-cols-[1fr_auto_1fr] items-center gap-4 border-b border-transparent bg-paper/80 px-4 py-3 backdrop-blur-md sm:px-6 lg:px-8"
       >
-        <span className="font-display text-lg font-bold tracking-tight">{site.initials}</span>
+        <span className="justify-self-start font-display text-lg font-bold tracking-tight">{site.initials}</span>
         <p className="hidden font-mono text-xs text-ink-soft sm:block">
           {t("home.place")}, <LocalTime />
         </p>
-        <Toggles />
+        <div className="col-start-3 justify-self-end">
+          <Toggles />
+        </div>
       </motion.header>
 
       <main className="relative flex flex-1 flex-col">
@@ -151,7 +153,7 @@ export function HomeView({ images }: { images: (string | null)[] }) {
       <SiteFooter />
       <WhatsAppButton />
 
-      {/* Pratinjau kecil yang mengikuti kursor saat menyorot kata "aplikasi web" / "video pendek". */}
+      {/* Pratinjau kecil yang mengikuti kursor saat menyorot kata "aplikasi web" / "video". */}
       <AnimatePresence>
         {hover && !reduce && (
           <motion.div

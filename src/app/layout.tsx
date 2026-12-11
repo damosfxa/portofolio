@@ -11,7 +11,7 @@ const mono = JetBrains_Mono({ variable: "--font-jbmono", subsets: ["latin"], wei
 
 const siteTitle = "Rizky Rhamadani | Programmer & Video Editor";
 const siteDescription =
-  "Rizky Rhamadani, programmer dan video editor di Sleman, Yogyakarta. Membangun aplikasi web untuk bisnis dan mengedit video pendek untuk TikTok, Reels, dan Shorts.";
+  "Rizky Rhamadani, programmer dan video editor di Sleman, Yogyakarta. Membangun aplikasi web untuk bisnis dan mengedit video untuk brand, bisnis, dan kreator.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rizkyrhamadani.com"),
@@ -21,7 +21,8 @@ export const metadata: Metadata = {
     "fullstack developer",
     "web developer",
     "video editor",
-    "editor video pendek",
+    "editor video",
+    "jasa edit video",
     "Next.js",
     "Sleman",
     "Yogyakarta",

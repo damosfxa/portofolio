@@ -44,8 +44,8 @@ export function SiteHeader({ craft }: { craft: Craft }) {
 
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-paper/85 backdrop-blur-md print:hidden">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6">
-        <Link href="/" className="font-display text-lg font-bold tracking-tight text-ink" aria-label={t("nav.home")}>
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 px-4 py-3 sm:gap-3 sm:px-6 lg:px-8">
+        <Link href="/" className="justify-self-start font-display text-lg font-bold tracking-tight text-ink" aria-label={t("nav.home")}>
           <span className="sm:hidden">{site.initials}</span>
           <span className="hidden sm:inline">{site.name}</span>
         </Link>
@@ -57,7 +57,9 @@ export function SiteHeader({ craft }: { craft: Craft }) {
             {t("nav.edit")}
           </Link>
         </nav>
-        <Toggles />
+        <div className="justify-self-end">
+          <Toggles />
+        </div>
       </div>
     </header>
   );
