@@ -14,6 +14,22 @@ export type Project = {
   code_private?: boolean | null;
 };
 
+/** Hasil edit video untuk halaman Editor (tabel video_works, diisi lewat Admin → Video). */
+export type VideoWork = {
+  id: number;
+  title: string;
+  description: string | null;
+  /** Misalnya "Klip podcast" atau "Video promosi". */
+  category: string | null;
+  /** Link YouTube, TikTok, Instagram, Google Drive, atau file video (.mp4) yang diunggah. */
+  video_url: string;
+  thumbnail: string | null;
+  /** "9:16" (vertikal, default) atau "16:9" (horizontal). */
+  aspect: string | null;
+  tools: string[] | null;
+  sort: number | null;
+};
+
 export type Skill = {
   id: number;
   name: string;

@@ -84,7 +84,7 @@ export default function AdminTestimonials() {
       <div className="flex justify-between items-end mb-8">
         <div>
           <h1 className="text-3xl font-bold tracking-tight text-foreground mb-2">Testimoni</h1>
-          <p className="text-text-muted">Kata klien atau rekan. Tampil di ruangan Kontak dan versi ringkas; selama kosong, bagian testimoni disembunyikan.</p>
+          <p className="text-text-muted">Kata klien atau rekan. Tampil di halaman Programming dan versi ringkas; selama kosong, bagian testimoni disembunyikan.</p>
         </div>
         {!showForm && (
           <button

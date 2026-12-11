@@ -12,7 +12,7 @@ type Props = { projects: Project[]; skills: Skill[]; certificates: Certificate[]
 
 /** Judul bagian di versi ringkas. */
 function Heading({ children }: { children: React.ReactNode }) {
-  return <h2 className="mb-4 border-b-2 border-line pb-2 font-pixel text-xl font-bold text-ink print:border-black/30">{children}</h2>;
+  return <h2 className="mb-4 border-b border-line pb-2 font-display text-xl font-bold text-ink print:border-black/30">{children}</h2>;
 }
 
 /**
@@ -25,21 +25,21 @@ export function ResumeView({ projects, skills, certificates, timeline, testimoni
   // Skill dikelompokkan per kategori (kategori kosong masuk "Lainnya").
   const other = locale === "id" ? "Lainnya" : "Other";
   const groups = skills.reduce<Record<string, string[]>>((acc, s) => {
-    // Kategori di admin ditulis "Backend - Framework"; ditampilkan "Backend · Framework".
-    const key = s.category?.trim().replace(/\s+[-–—]\s+/g, " · ") || other;
+    // Kategori di admin ditulis "Backend - Framework"; ditampilkan "Backend, Framework".
+    const key = s.category?.trim().replace(/\s+[-–—]\s+/g, ", ") || other;
     (acc[key] ??= []).push(s.name);
     return acc;
   }, {});
 
   const btn =
-    "inline-flex items-center gap-2 border-2 border-line bg-panel px-3 py-1.5 font-pixel text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5";
+    "inline-flex items-center gap-2 rounded-full border border-line bg-panel px-3.5 py-1.5 font-display text-sm font-semibold text-ink transition-transform hover:-translate-y-0.5";
 
   return (
-    <div className="min-h-screen bg-background text-ink print:bg-white print:text-black">
+    <div data-craft="code" className="min-h-screen bg-paper text-ink print:bg-white print:text-black">
       {/* Bilah atas: tidak ikut dicetak */}
-      <div className="sticky top-0 z-10 border-b-2 border-line bg-panel print:hidden">
+      <div className="sticky top-0 z-10 border-b border-line bg-panel print:hidden">
         <div className="mx-auto flex max-w-3xl flex-wrap items-center justify-between gap-2 px-4 py-3">
-          <Link href="/" className={btn}>
+          <Link href="/programming" className={btn}>
             <ArrowLeft className="h-4 w-4" /> {t("resume.back")}
           </Link>
           <div className="flex flex-wrap items-center gap-2">
@@ -63,16 +63,16 @@ export function ResumeView({ projects, skills, certificates, timeline, testimoni
         <header className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-start">
           {site.photo && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={site.photo} alt={site.name} className="h-24 w-24 shrink-0 border-2 border-line object-cover" />
+            <img src={site.photo} alt={site.name} className="h-24 w-24 shrink-0 rounded-xl border border-line object-cover" />
           )}
           <div className="flex flex-col gap-3">
             <div>
-              <h1 className="font-pixel text-4xl font-bold">{site.name}</h1>
+              <h1 className="font-display text-4xl font-bold">{site.name}</h1>
               <p className="mt-1 font-semibold text-ink-soft">{t("hero.role")}</p>
             </div>
             <p className="leading-relaxed">{t("hero.intro")}</p>
             <p className="flex items-center gap-2 text-sm font-semibold">
-              <span className="inline-block h-2.5 w-2.5 bg-[#5BA35B]" aria-hidden /> {t("hero.status")}
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#2FA36B]" aria-hidden /> {t("hero.status")}
             </p>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm">
               <li>
@@ -99,7 +99,7 @@ export function ResumeView({ projects, skills, certificates, timeline, testimoni
           <Heading>{t("resume.services")}</Heading>
           <ul className="flex flex-wrap gap-2">
             {(["hero.s1", "hero.s2", "hero.s3", "hero.s4"] as const).map((k) => (
-              <li key={k} className="border-2 border-line px-3 py-1 text-sm font-semibold">
+              <li key={k} className="rounded-full border border-line px-3 py-1 text-sm font-semibold">
                 {t(k)}
               </li>
             ))}
@@ -169,7 +169,7 @@ export function ResumeView({ projects, skills, certificates, timeline, testimoni
             <Heading>{t("contact.testi")}</Heading>
             <div className="flex flex-col gap-4">
               {testimonials.map((item) => (
-                <figure key={item.id} className="break-inside-avoid border-l-4 border-coin pl-4">
+                <figure key={item.id} className="break-inside-avoid border-l-4 border-accent pl-4">
                   <blockquote className="text-sm leading-relaxed">&ldquo;{(locale === "en" && item.quote_en) || item.quote}&rdquo;</blockquote>
                   <figcaption className="mt-1 text-sm font-semibold">
                     {item.name} {item.role && <span className="font-normal text-ink-soft">· {(locale === "en" && item.role_en) || item.role}</span>}

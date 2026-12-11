@@ -1,46 +1,47 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Pixelify_Sans } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { LanguageProvider } from "@/contexts/LanguageContext";
-import { Providers } from "@/components/providers";
 
-// Nunito (bulat, nyaman dibaca) untuk teks, Pixelify Sans untuk judul dan label bernuansa pixel.
-const nunito = Nunito({
-  variable: "--font-nunito",
+// Bricolage Grotesque untuk judul (berkarakter), Instrument Sans untuk teks (nyaman dibaca).
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
   subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+  weight: "variable",
 });
 
-const pixelify = Pixelify_Sans({
-  variable: "--font-pixelify",
+const instrument = Instrument_Sans({
+  variable: "--font-instrument",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: "variable",
 });
 
-const siteTitle = "Rizky Rhamadani | Fullstack Developer";
+const siteTitle = "Rizky Rhamadani | Programmer & Video Editor";
 const siteDescription =
-  "Fullstack Developer di Sleman, Yogyakarta. Membangun aplikasi web untuk operasional bisnis dengan Next.js, TypeScript, dan PostgreSQL.";
+  "Rizky Rhamadani, programmer dan video editor di Sleman, Yogyakarta. Membangun aplikasi web untuk bisnis dan mengedit video pendek untuk TikTok, Reels, dan Shorts.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://rizkyrhamadani.com"),
   title: siteTitle,
   description: siteDescription,
-  keywords: ["fullstack developer", "web developer", "Next.js", "TypeScript", "PostgreSQL", "Sleman", "Yogyakarta", "Rizky Rhamadani"],
+  keywords: [
+    "fullstack developer",
+    "web developer",
+    "video editor",
+    "editor video pendek",
+    "Next.js",
+    "Sleman",
+    "Yogyakarta",
+    "Rizky Rhamadani",
+  ],
   authors: [{ name: "Rizky Rhamadani" }],
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     url: "https://rizkyrhamadani.com",
     siteName: "Rizky Rhamadani",
-    images: [
-      {
-        url: "/assets/images/og-cover.png",
-        width: 1200,
-        height: 630,
-        alt: siteTitle,
-      },
-    ],
+    images: [{ url: "/assets/images/og-cover.png", width: 1200, height: 630, alt: siteTitle }],
     type: "website",
     locale: "id_ID",
   },
@@ -53,31 +54,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F3E3C3",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#EDEFF3" },
+    { media: "(prefers-color-scheme: dark)", color: "#10131A" },
+  ],
 };
 
-// Dijalankan sebelum halaman digambar: intro hanya tampil sekali per sesi,
-// dan dilewati untuk pengguna yang mengaktifkan "kurangi gerakan".
-const introScript = `try{if(sessionStorage.getItem("rr_intro")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.dataset.intro="done"}catch(e){}`;
-
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     // Kelas variabel font dipasang di <html> karena --font-sans di globals.css dihitung di :root.
-    <html lang="id" className={`${nunito.variable} ${pixelify.variable}`} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: introScript }} />
-      </head>
-      <body
-        className={`font-sans antialiased min-h-screen bg-background text-foreground selection:bg-primary/30`}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
-          <LanguageProvider>
-            <Providers>{children}</Providers>
-          </LanguageProvider>
+    <html lang="id" className={`${bricolage.variable} ${instrument.variable}`} suppressHydrationWarning>
+      <body className="font-sans antialiased min-h-screen bg-background text-foreground">
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
+          <LanguageProvider>{children}</LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
