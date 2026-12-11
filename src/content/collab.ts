@@ -89,3 +89,42 @@ export const EDIT_PRINCIPLES: Step[] = [
     ),
   },
 ];
+
+/** Pertanyaan yang sering ditanyakan calon klien editing. Jawaban sesuai keterangan Rizky, tanpa angka yang belum pasti. */
+export const EDIT_FAQ: { q: Line; a: Line }[] = [
+  {
+    q: L("Pakai software apa?", "Which software do you use?"),
+    a: L(
+      "After Effects, CapCut, dan Alight Motion. Pilihannya tergantung seberapa rumit editan yang dibutuhkan.",
+      "After Effects, CapCut, and Alight Motion. Which one I use depends on how complex the edit is.",
+    ),
+  },
+  {
+    q: L("Berapa kali revisi?", "How many revisions do I get?"),
+    a: L(
+      "Tergantung kebutuhan videonya. Jumlah revisi kita sepakati bersama sebelum mulai mengedit.",
+      "It depends on the video. We agree on the number of revisions together before I start editing.",
+    ),
+  },
+  {
+    q: L("Berapa lama pengerjaannya?", "How long does it take?"),
+    a: L(
+      "Tergantung durasi dan tingkat kesulitan video. Perkiraan waktunya saya sampaikan setelah melihat bahannya.",
+      "It depends on the length and complexity of the video. I give you an estimate after I see the material.",
+    ),
+  },
+  {
+    q: L("Bagaimana cara mengirim file video?", "How do I send the video files?"),
+    a: L(
+      "Unggah ke Google Drive, lalu kirim link-nya lewat WhatsApp atau email. Hasil akhirnya juga saya kirim lewat link.",
+      "Upload them to Google Drive and send me the link over WhatsApp or email. I deliver the final video by link as well.",
+    ),
+  },
+  {
+    q: L("Bisa jadi editor tetap untuk channel saya?", "Can you be the regular editor for my channel?"),
+    a: L(
+      "Bisa. Di awal kita bicarakan gaya channel-mu dan seberapa sering kamu upload, lalu saya mengedit mengikuti itu.",
+      "Yes. At the start we talk about your channel's style and how often you upload, then I edit to match.",
+    ),
+  },
+];

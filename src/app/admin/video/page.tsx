@@ -211,7 +211,7 @@ export default function AdminVideo() {
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold">Alat (pisahkan koma)</label>
-                <input value={formData.tools} onChange={set("tools")} className={input} placeholder="Contoh: Remotion, FFmpeg" />
+                <input value={formData.tools} onChange={set("tools")} className={input} placeholder="Contoh: After Effects, CapCut" />
               </div>
               <div className="flex flex-col gap-2">
                 <label className="text-sm font-semibold">Urutan (Sort)</label>

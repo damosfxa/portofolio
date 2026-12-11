@@ -121,14 +121,29 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
 }
 
 /** Pita teks berjalan (animasi CSS, berhenti saat disorot). */
-export function Marquee({ items }: { items: string[] }) {
+/** Teks berjalan. Bila `icon` diberikan, tiap item tampil dengan logonya; item tanpa logo memakai penanda belah ketupat. */
+export function Marquee({ items, icon }: { items: string[]; icon?: (item: string) => string | undefined }) {
   if (items.length === 0) return null;
   const row = (hidden: boolean) => (
     <ul className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
       {items.map((item, i) => (
         <li key={`${item}-${i}`} className="flex items-center whitespace-nowrap font-display text-3xl font-semibold tracking-tight text-ink sm:text-5xl">
-          <span className="px-6 sm:px-10">{item}</span>
-          <span className="h-2.5 w-2.5 rotate-45 bg-accent" aria-hidden />
+          {icon ? (
+            <span className="flex items-center gap-3 px-6 sm:gap-4 sm:px-10">
+              {icon(item) ? (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={icon(item)} alt="" loading="lazy" className="h-8 w-8 object-contain sm:h-11 sm:w-11" />
+              ) : (
+                <span className="h-2.5 w-2.5 rotate-45 bg-accent" aria-hidden />
+              )}
+              {item}
+            </span>
+          ) : (
+            <>
+              <span className="px-6 sm:px-10">{item}</span>
+              <span className="h-2.5 w-2.5 rotate-45 bg-accent" aria-hidden />
+            </>
+          )}
         </li>
       ))}
     </ul>

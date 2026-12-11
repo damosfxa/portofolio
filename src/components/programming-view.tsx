@@ -1,5 +1,6 @@
 "use client";
 
+import { optimized } from "@/lib/img";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
@@ -81,7 +82,7 @@ function Gallery({ title, images, onClose }: { title: string; images: string[]; 
       </div>
       <div className="relative flex min-h-0 flex-1 items-center justify-center" onClick={(e) => e.stopPropagation()}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={images[i]} alt={`${title} ${i + 1}`} className="max-h-full max-w-full rounded-lg object-contain" />
+        <img {...optimized(images[i], "100vw")} alt={`${title} ${i + 1}`} className="max-h-full max-w-full rounded-lg object-contain" />
         {images.length > 1 && (
           <>
             <button onClick={() => go(-1)} className="absolute left-0 rounded-full bg-black/50 p-3 text-white hover:bg-black/70" aria-label={t("projects.prev")}>
@@ -137,7 +138,7 @@ function Slideshow({ images, every = 3500 }: { images: string[]; every?: number 
       >
         {images.map((src, n) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <img key={src} src={src} alt="" className="h-full w-full shrink-0 object-cover object-top" />
+          <img key={src} {...optimized(src, "(min-width: 768px) 55vw, 100vw")} alt="" loading="lazy" className="h-full w-full shrink-0 object-cover object-top" />
         ))}
       </div>
       {images.length > 1 && (
@@ -292,7 +293,7 @@ export function ProgrammingView({ projects, skills, certificates, timeline, test
           </div>
         </section>
 
-        {groups.length > 0 && <Marquee items={skills.slice(0, 14).map((sk) => sk.name)} />}
+        {groups.length > 0 && <Marquee items={skills.slice(0, 14).map((sk) => sk.name)} icon={techIcon} />}
 
         {/* Proyek */}
         {projects.length > 0 && (
@@ -393,7 +394,7 @@ export function ProgrammingView({ projects, skills, certificates, timeline, test
                         >
                           {c.image && (
                             // eslint-disable-next-line @next/next/no-img-element
-                            <img src={c.image} alt="" loading="lazy" className="aspect-[4/3] w-full border-b border-line object-cover" />
+                            <img {...optimized(c.image, "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw")} alt="" loading="lazy" className="aspect-[4/3] w-full border-b border-line object-cover" />
                           )}
                           <span className="p-3 text-sm font-semibold leading-snug text-ink">{tidyTitle(c.title)}</span>
                         </a>

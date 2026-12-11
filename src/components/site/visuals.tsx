@@ -1,5 +1,6 @@
 "use client";
 
+import { optimized } from "@/lib/img";
 import { useEffect, useRef, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -18,7 +19,7 @@ function BrowserFrame({ src, className = "" }: { src: string | null; className?:
       <div className="aspect-[16/10] bg-paper">
         {src ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={src} alt="" className="h-full w-full object-cover object-top" />
+          <img {...optimized(src, "(min-width: 768px) 30vw, 80vw")} alt="" className="h-full w-full object-cover object-top" />
         ) : (
           <div className="flex h-full flex-col gap-2 p-4">
             <span className="h-3 w-1/3 rounded bg-code/30" />
@@ -116,7 +117,7 @@ export function PhoneCaption({ thumb, video, size = "lg" }: { thumb?: string | n
           />
         ) : thumb ? (
           // eslint-disable-next-line @next/next/no-img-element
-          <img src={thumb} alt="" className="absolute inset-0 h-full w-full object-cover" />
+          <img {...optimized(thumb, "300px")} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_30%_20%,#4B2A4F_0%,#1E1B2E_55%,#101119_100%)]">
             {/* Siluet pembicara podcast: kepala, bahu, mikrofon. */}

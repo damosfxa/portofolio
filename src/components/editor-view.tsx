@@ -1,5 +1,6 @@
 "use client";
 
+import { optimized } from "@/lib/img";
 import { useEffect, useState } from "react";
 import { ExternalLink, Play, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -13,7 +14,8 @@ import { EditorStudio } from "@/components/site/editor-app";
 import { HERO_EDITS, SAMPLE_WORKS } from "@/content/hero-edit";
 import { DrawLine, Magnetic, Reveal, RevealWords, Marquee } from "@/components/site/motion";
 import { LocalTime } from "@/components/site/local-time";
-import { EDIT_PRINCIPLES, EDIT_WORKFLOW } from "@/content/collab";
+import { EDIT_FAQ, EDIT_PRINCIPLES, EDIT_WORKFLOW } from "@/content/collab";
+import { Faq } from "@/components/site/faq";
 import { site } from "@/content/site";
 import { parseVideo } from "@/lib/video";
 import type { ClientWork, VideoWork } from "@/lib/types";
@@ -30,7 +32,7 @@ function Cover({ v }: { v: VideoWork }) {
   const thumb = v.thumbnail || (src.kind === "embed" ? src.thumb : null);
   if (thumb) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={thumb} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />;
+    return <img {...optimized(thumb, "(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw")} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" />;
   }
   if (src.kind === "file") {
     return <video src={`${src.src}#t=0.5`} muted playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />;
@@ -234,6 +236,7 @@ export function EditorView({ videos: dbVideos, clientWorks = [] }: { videos: Vid
         <EditPrinciples title={t("edit.approach")} items={EDIT_PRINCIPLES} />
 
         <Steps title={t("contact.flow")} steps={EDIT_WORKFLOW} />
+        <Faq title={t("faq.title")} items={EDIT_FAQ} />
         <ContactSection craft="edit" />
       </main>
 

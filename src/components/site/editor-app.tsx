@@ -7,7 +7,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 import type { HeroTimeline } from "@/content/hero-edit";
 
 /*
- * Mockup aplikasi edit video yang bisa dimainkan: pratinjau 9:16, alat (pilih, potong, teks, audio),
+ * Mockup aplikasi edit video yang bisa dimainkan: monitor 16:9, alat (pilih, potong, teks, audio),
  * timeline tiga track dengan playhead. Dengan video asli, waktu mengikuti video; tanpa video,
  * waktu disimulasikan dan subtitle contoh ditampilkan.
  */
@@ -219,7 +219,13 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
 
         {/* Pratinjau */}
         <div className="relative flex flex-1 flex-col items-center gap-3 bg-[radial-gradient(circle_at_50%_40%,color-mix(in_srgb,var(--color-accent)_12%,transparent),transparent_65%)] px-4 py-5">
-          <div className="relative aspect-[9/16] w-[min(11.5rem,46vw)] overflow-hidden rounded-[1.6rem] border-[6px] border-[#161B26] bg-[#161B26] dark:border-[#2C3240]">
+          <div className="flex w-full items-center justify-center gap-3">
+          {/* Monitor program 16:9, seperti di aplikasi edit. Rekaman yang tidak landscape diberi latar blur di kiri-kanan. */}
+          <div className="relative aspect-video w-full max-w-[26rem] overflow-hidden rounded-lg border border-line bg-black shadow-[0_20px_50px_-30px_rgba(0,0,0,0.6)]">
+            {poster && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={poster} alt="" aria-hidden className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />
+            )}
             {video ? (
               <video
                 ref={videoRef}
@@ -231,7 +237,7 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
                 playsInline
                 preload="metadata"
                 onLoadedMetadata={(e) => e.currentTarget.duration && setDuration(e.currentTarget.duration)}
-                className="absolute inset-0 h-full w-full object-cover"
+                className="absolute inset-0 h-full w-full object-contain"
               />
             ) : (
               <div className="absolute inset-0 bg-[radial-gradient(120%_80%_at_30%_20%,#4B2A4F_0%,#1E1B2E_55%,#101119_100%)]" aria-hidden>
@@ -240,7 +246,6 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
                 <span className="absolute bottom-[26%] left-[20%] h-[16%] w-[7%] rounded-full bg-white/15" />
               </div>
             )}
-            <span className="absolute left-1/2 top-2 h-3 w-12 -translate-x-1/2 rounded-full bg-black" aria-hidden />
             {!video && showText && (
               <p className="absolute inset-x-2 bottom-[16%] text-center font-display text-[0.8rem] font-extrabold leading-[1.2] text-white" aria-hidden>
                 {c.words.map((w, i) => (
@@ -256,12 +261,12 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
               </p>
             )}
             {/* Garis area aman muncul saat alat Teks dipilih. */}
-            {tool === "text" && showText && <span className="absolute inset-[12%_18%_22%_6%] rounded border border-dashed border-accent" aria-hidden />}
+            {tool === "text" && showText && <span className="absolute inset-[10%] rounded border border-dashed border-accent" aria-hidden />}
           </div>
 
           {/* Panel media: ganti klip yang sedang diedit. */}
           {bin && (
-            <div className="absolute right-3 top-5 flex flex-col gap-2" role="tablist" aria-label="Media">
+            <div className="flex shrink-0 flex-col gap-2" role="tablist" aria-label="Media">
               {bin.items.map((m, i) => (
                 <button
                   key={m.project}
@@ -271,7 +276,7 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
                   aria-label={m.project}
                   title={m.project}
                   onClick={() => bin.onPick(i)}
-                  className={`relative aspect-[9/16] w-11 overflow-hidden rounded-md border-2 transition-all duration-300 hover:scale-105 ${
+                  className={`relative aspect-video w-16 overflow-hidden rounded-md border-2 transition-all duration-300 hover:scale-105 ${
                     i === bin.active ? "border-accent" : "border-transparent opacity-60 hover:opacity-100"
                   }`}
                 >
@@ -281,6 +286,7 @@ export function EditorApp({ timeline, bin }: { timeline?: HeroTimeline | null; b
               ))}
             </div>
           )}
+          </div>
 
           <div className="flex items-center gap-3">
             <button

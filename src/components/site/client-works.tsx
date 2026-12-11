@@ -1,5 +1,6 @@
 "use client";
 
+import { optimized } from "@/lib/img";
 import { ArrowUpRight, Quote } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { parseVideo } from "@/lib/video";
@@ -14,7 +15,7 @@ function Media({ src, vertical }: { src: string; vertical: boolean }) {
   const img = v.kind === "embed" ? v.thumb : src;
   if (!img) return <span className="absolute inset-0 bg-gradient-to-br from-accent/30 to-ink/30" />;
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={img} alt="" loading="lazy" className={`${cls} ${vertical ? "" : "object-top"}`} />;
+  return <img {...optimized(img, vertical ? "288px" : "(min-width: 768px) 55vw, 100vw")} alt="" loading="lazy" className={`${cls} ${vertical ? "" : "object-top"}`} />;
 }
 
 function Item({ w, craft, flip }: { w: ClientWork; craft: "code" | "edit"; flip: boolean }) {
@@ -38,7 +39,7 @@ function Item({ w, craft, flip }: { w: ClientWork; craft: "code" | "edit"; flip:
         <div className="flex items-center gap-3">
           {w.client_logo && (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={w.client_logo} alt="" className="h-11 w-11 rounded-full border border-line bg-paper object-cover" />
+            <img {...optimized(w.client_logo, "48px")} alt="" className="h-11 w-11 rounded-full border border-line bg-paper object-cover" />
           )}
           <div>
             <p className="font-semibold text-ink">{w.client}</p>

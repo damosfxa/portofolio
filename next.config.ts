@@ -1,8 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
+  images: {
+    // Gambar proyek, sertifikat, dan karya klien disimpan di Supabase Storage.
+    remotePatterns: [new URL("https://hjzqbugelzeppvdadioi.supabase.co/storage/v1/object/public/**")],
   },
 };
 

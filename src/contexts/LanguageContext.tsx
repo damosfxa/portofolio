@@ -81,6 +81,7 @@ const translations = {
     "edit.play": "Putar",
     "edit.source": "Buka di aplikasi aslinya",
     "edit.approach": "Cara saya mengedit",
+    "faq.title": "Yang sering ditanyakan",
     // Kontak dan kerja sama
     "contact.title": "Kontak",
     "contact.flow": "Cara kerja sama",
@@ -178,6 +179,7 @@ const translations = {
     "edit.play": "Play",
     "edit.source": "Open in the original app",
     "edit.approach": "How I edit",
+    "faq.title": "Common questions",
     // Contact and collaboration
     "contact.title": "Contact",
     "contact.flow": "How we'll work together",
